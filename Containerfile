@@ -1,4 +1,4 @@
-ARG FEDORA_VERSION=44
+ARG FEDORA_VERSION=45
 
 FROM quay.io/fedora-ostree-desktops/silverblue:${FEDORA_VERSION}
 
@@ -11,6 +11,7 @@ RUN rpm-ostree install -y \
   ${RPM_FUSION_NONFREE}
 
 RUN rpm-ostree install -y \
+  emacs \
   chromium \
   keepassxc \
   openssl \
@@ -19,7 +20,9 @@ RUN rpm-ostree install -y \
   pam-u2f \
   pamu2fcfg \
   gnome-shell-extension-blur-my-shell \
-  gnome-shell-extension-appindicator
+  gnome-shell-extension-appindicator \
+  libva-utils \
+  intel-gpu-tools
 
 COPY rootfs/etc /etc
 COPY rootfs/usr /usr
